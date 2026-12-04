@@ -17,6 +17,8 @@
         .hero-kertas { background: linear-gradient(120deg, #1f2937 0%, #374151 55%, #4b5563 100%); color: #fff; border-radius: 1rem; }
         .navbar-brand-custom { font-weight: 800; letter-spacing: .4px; }
         .footer-katalog { background: #fff; border-top: 1px solid #e5e7eb; }
+        ::selection { background: #fde68a; color: #111827; }
+        ::-moz-selection { background: #fde68a; color: #111827; }
     </style>
     @stack('styles')
 </head>

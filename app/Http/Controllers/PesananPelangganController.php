@@ -8,9 +8,11 @@ use App\Models\LogPerubahanPesanan;
 use App\Models\Pembayaran;
 use App\Models\Pesanan;
 use App\Models\User;
+use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 class PesananPelangganController extends Controller
@@ -41,9 +43,9 @@ class PesananPelangganController extends Controller
             'items.*.lebar_potong_cm' => 'required|numeric|min:0.1',
             'items.*.jumlah_potongan_diminta' => 'required|integer|min:1',
             'metode_pembayaran' => 'required|in:transfer,tunai,teken',
-            'bukti_transfer' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'bukti_transfer' => $this->aturanBuktiTransfer(),
             'catatan_pelanggan' => 'nullable|string|max:2000',
-        ]);
+        ], $this->pesanValidasiBukti());
 
         if ($data['metode_pembayaran'] === 'teken' && ! $request->user()->boleh_teken) {
             throw ValidationException::withMessages([
@@ -232,8 +234,8 @@ class PesananPelangganController extends Controller
         $this->pastikanMilik($pesanan);
 
         $request->validate([
-            'bukti_transfer' => 'required|image|mimes:jpg,jpeg,png|max:2048',
-        ]);
+            'bukti_transfer' => $this->aturanBuktiTransfer(true),
+        ], $this->pesanValidasiBukti());
 
         $pembayaran = $pesanan->pembayaran;
 
@@ -365,5 +367,49 @@ class PesananPelangganController extends Controller
         return collect($detail)->map(function ($item) use ($kertas) {
             return $kertas->nama_kertas . ' ' . $item['panjang_potong_cm'] . 'x' . $item['lebar_potong_cm'] . ' cm (' . $item['jumlah_potongan_diminta'] . ' lembar)';
         })->implode('; ');
+    }
+
+    private function aturanBuktiTransfer(bool $wajib = false): array
+    {
+        return [
+            $wajib ? 'required' : 'nullable',
+            'file',
+            'max:2048',
+            function (string $attribute, $value, Closure $fail) {
+                if (! $value instanceof UploadedFile || ! $value->isValid()) {
+                    $fail('File gagal diunggah. Pastikan ukuran file maksimal 2 MB.');
+
+                    return;
+                }
+
+                $mime = $value->getMimeType();
+                $infoGambar = @getimagesize($value->getRealPath());
+                $tipeGambar = $infoGambar[2] ?? null;
+
+                $mimeDiizinkan = ['image/jpeg', 'image/png', 'image/pjpeg', 'image/x-png'];
+                $tipeDiizinkan = [IMAGETYPE_JPEG, IMAGETYPE_PNG];
+
+                if (! in_array($mime, $mimeDiizinkan, true) && ! in_array($tipeGambar, $tipeDiizinkan, true)) {
+                    Log::warning('Bukti transfer ditolak', [
+                        'nama_file' => $value->getClientOriginalName(),
+                        'ekstensi' => $value->getClientOriginalExtension(),
+                        'mime_terdeteksi' => $mime,
+                        'tipe_gambar_terdeteksi' => $tipeGambar,
+                        'ukuran_byte' => $value->getSize(),
+                    ]);
+
+                    $fail('File "' . $value->getClientOriginalName() . '" terdeteksi sebagai ' . ($mime ?: 'tipe tidak dikenal') . '. Gunakan file JPG, JPEG, atau PNG asli (bukan hasil rename dari format lain).');
+                }
+            },
+        ];
+    }
+
+    private function pesanValidasiBukti(): array
+    {
+        return [
+            'bukti_transfer.required' => 'Pilih file bukti transfer terlebih dahulu.',
+            'bukti_transfer.file' => 'Bukti transfer harus berupa file yang valid.',
+            'bukti_transfer.max' => 'Ukuran bukti transfer maksimal 2 MB. Silakan kompres gambar terlebih dahulu.',
+        ];
     }
 }

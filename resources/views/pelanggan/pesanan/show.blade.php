@@ -190,4 +190,6 @@
             </div>
         </div>
     </div>
+
+    @include('partials.upload-bukti')
 @endsection

@@ -43,6 +43,11 @@
     <link type="text/css" href="{{ asset('assets-admin/css/volt.css') }}" rel="stylesheet"> --}}
     {{-- End CSS --}}
 
+    <style>
+        ::selection { background: #fde68a; color: #111827; }
+        ::-moz-selection { background: #fde68a; color: #111827; }
+    </style>
+
 </head>
 
 <body>

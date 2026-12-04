@@ -52,6 +52,11 @@ The above copyright notice and this permission notice shall be included in all c
 <!-- Volt CSS -->
 <link type="text/css" href="{{asset('assets-admin')}}/css/volt.css" rel="stylesheet">
 
+<style>
+    ::selection { background: #fde68a; color: #111827; }
+    ::-moz-selection { background: #fde68a; color: #111827; }
+</style>
+
 
 <!-- NOTICE: You can use the _analytics.html partial to include production code specific code & trackers -->
 

@@ -20,7 +20,7 @@
 @endphp
 
 <form method="POST" action="{{ $isEdit ? route('pelanggan.pesanan.update', $pesanan) : route('pelanggan.pesanan.store') }}"
-    id="form-pesanan" data-panjang-plano="{{ $jenisKertas->panjang_plano_cm }}"
+    enctype="multipart/form-data" id="form-pesanan" data-panjang-plano="{{ $jenisKertas->panjang_plano_cm }}"
     data-lebar-plano="{{ $jenisKertas->lebar_plano_cm }}" data-harga-satuan="{{ $hargaSatuan }}">
     @csrf
     @if ($isEdit)
@@ -198,6 +198,8 @@
         <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger hapus-item" title="Hapus baris">&times;</button></td>
     </tr>
 </template>
+
+@include('partials.upload-bukti')
 
 @push('scripts')
     <script>
