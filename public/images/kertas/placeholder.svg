@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Gambar kertas belum tersedia">
+  <rect width="640" height="420" fill="#e9eef5"/>
+  <g fill="none" stroke="#93a5bd" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="190" y="100" width="260" height="220" rx="12" fill="#f8fafc"/>
+    <path d="M240 160h160M240 200h160M240 240h110"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#64748b">Gambar belum tersedia</text>
+</svg>

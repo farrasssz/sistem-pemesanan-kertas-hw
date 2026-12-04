@@ -21,7 +21,7 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <!-- Primary Meta Tags -->
-    <title>Volt - Free Bootstrap 5 Dashboard</title>
+    <title>@yield('title', 'HW Kertas - Panel Pengelola')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="title" content="Volt - Free Bootstrap 5 Dashboard">
     <meta name="author" content="Themesberg">
@@ -341,6 +341,9 @@
         {{-- end header --}}
 
         {{-- start main content --}}
+        <div class="pt-3">
+            @include('partials.alert')
+        </div>
         @yield('content')
         {{-- <div class="py-4">
             <nav aria-label="breadcrumb" class="d-none d-md-inline-block">

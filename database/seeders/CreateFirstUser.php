@@ -2,23 +2,26 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\User;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
+/**
+ * Seeder lama tidak dipakai lagi. Data awal dikelola oleh DatabaseSeeder.
+ */
 class CreateFirstUser extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        User::create([
-            'name'  => 'Admin',
-            'email' => 'gatot@pcr.ac.id',
-            'password' => Hash::make('gatotkaca'),
-            'role'  => 'Super Admin',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@tokokertas.test'],
+            [
+                'nama' => 'Admin HW Kertas',
+                'password' => Hash::make('password'),
+                'no_wa' => '6281111111111',
+                'role' => 'pengelola',
+                'boleh_teken' => false,
+            ]
+        );
     }
 }

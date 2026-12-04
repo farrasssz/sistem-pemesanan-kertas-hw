@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -16,7 +17,7 @@ class CheckIsLogin
     public function handle(Request $request, Closure $next): Response
     {
         if (! Auth::check()) {
-            return redirect()->route('login')->withErrors('Silahkan login terlebih dahulu!');
+            return redirect()->guest(route('login'))->withErrors('Silahkan login terlebih dahulu!');
         }
 
         return $next($request);
